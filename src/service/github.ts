@@ -188,11 +188,12 @@ export default class GithubService {
       comparisons.push(await this.compareCommits(base, head))
     }
 
-    const featureBranchesAheadOf = []
+    const featureBranchesAheadOf: string[] = []
     for (let i = 0; i < comparisons.length; i++) {
       const ahead = comparisons[i]?.data.ahead_by
-      if (ahead && ahead > 0) {
-        featureBranchesAheadOf.push(heads[i] as string)
+      const head = heads[i]
+      if (head && ahead && ahead > 0) {
+        featureBranchesAheadOf.push(head)
       }
     }
     return featureBranchesAheadOf
